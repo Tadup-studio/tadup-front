@@ -36,13 +36,7 @@
 .newsletter input { margin-top: 2px; min-width: 17px; height: 17px; accent-color: var(--deep-purple); }
 .lead-form .button { width: 100%; border-radius: 17px; }
 .form-status { font-size: 15px; line-height: 1.5; }
-.form-status a, .contact-methods a { text-decoration: underline; text-underline-offset: 4px; }
-.contact-alternatives { display: grid; gap: 18px; justify-items: start; }
-.contact-alternatives h3 { font-size: clamp(24px, 2.8vw, 36px); font-weight: 700; line-height: 1.15; }
-.contact-alternatives > p:not(.eyebrow) { font-size: 17px; line-height: 1.55; }
-.contact-alternatives .eyebrow { min-width: 0; font-size: 14px; min-height: 36px; }
-.contact-alternatives .contact-interest { font-weight: 700; }
-.contact-methods { display: flex; flex-wrap: wrap; gap: 9px 20px; overflow-wrap: anywhere; }
+.form-status a { text-decoration: underline; text-underline-offset: 4px; }
 
 .lead-overlay { position: fixed; z-index: 30; inset: 0; background: #14042abd; }
 .lead-dialog {

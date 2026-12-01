@@ -1,52 +1,22 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { business } from "@/lib/content";
 import {
-  diagnosticEmail, interests, leadSchema, projectStages, referralSources,
+  diagnosticEmail, interests, leadSchema, projectStages,
   type Lead, type LeadInterest,
 } from "@/lib/lead";
 import { leadSubmissionAdapter } from "@/lib/lead-submission";
 
-function ContactAlternatives({ interest, compact }: { interest?: LeadInterest; compact: boolean }) {
-  const isPartner = interest === "partnership";
-  const selected = interests.find(({ id }) => id === interest);
-
-  return (
-    <div className="contact-alternatives">
-      {!compact && (
-        <>
-          <p className="eyebrow">Free Idea Discovery</p>
-          <h3>Let’s talk about your project.</h3>
-          <p>{business.diagnostic}</p>
-        </>
-      )}
-      {selected && !isPartner && <p className="contact-interest">Interested in {selected.label}</p>}
-      <a className="button button-purple" href={diagnosticEmail(interest)}>
-        {isPartner ? "Email TadUp" : "Email us for a free diagnostic"}
-      </a>
-      <div className="contact-methods">
-        <a href={diagnosticEmail(interest)}>{business.email}</a>
-        <a href={business.phone.href}>{business.phone.label}</a>
-      </div>
-    </div>
-  );
-}
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function LeadForm({ interest, compact = false }: { interest?: LeadInterest; compact?: boolean }) {
-  if (!leadSubmissionAdapter) return <ContactAlternatives interest={interest} compact={compact} />;
-  return <DiagnosticForm interest={interest} compact={compact} adapter={leadSubmissionAdapter} />;
-}
-
-function DiagnosticForm({
-  interest, compact, adapter,
-}: {
-  interest?: LeadInterest;
-  compact: boolean;
-  adapter: NonNullable<typeof leadSubmissionAdapter>;
-}) {
+  // The demo only submits once the browser can handle it without a page request.
+  const hydrated = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const id = useId();
   const pending = useRef<AbortController | null>(null);
   const [result, setResult] = useState<"demo" | "sent" | "error" | null>(null);
@@ -63,7 +33,7 @@ function DiagnosticForm({
     pending.current = controller;
     setResult(null);
     try {
-      const response = await adapter.submit(lead, controller.signal);
+      const response = await leadSubmissionAdapter.submit(lead, controller.signal);
       if (controller.signal.aborted) return;
       setResult(response.status);
       reset();
@@ -132,7 +102,7 @@ function DiagnosticForm({
         <input type="checkbox" {...register("newsletter")} />
         <span>By ticking this box, I consent to the given information being used to send me the newesletter.</span>
       </label>
-      <button type="submit" className="button button-purple" disabled={isSubmitting || result === "sent"}>
+      <button type="submit" className="button button-purple" disabled={!hydrated || isSubmitting || result === "sent"}>
         {isSubmitting ? "Submitting…" : result === "sent" ? "Request sent" : interest === "partnership" ? "Send partnership enquiry" : "Request a free diagnostic"}
       </button>
       {result === "demo" && <p className="form-status" role="status">Demo validated. To reach TadUp, <a href={diagnosticEmail(interest)}>send an email</a> or <a href={business.phone.href}>call the studio</a>.</p>}
