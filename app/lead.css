@@ -89,10 +89,30 @@
   from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(.98); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
+@media (max-width: 600px) {
+  .lead-dialog {
+    inset: auto 0 var(--sheet-viewport-bottom, 0px);
+    width: 100%;
+    max-height: calc(var(--sheet-viewport-height, 100dvh) - 12px);
+    transform: none;
+    border-radius: 25px 25px 0 0;
+    scroll-padding-block: 64px 16px;
+  }
+  .lead-dialog[data-state="open"] { animation: sheet-in 340ms var(--ease-out) both; }
+  .lead-dialog[data-state="closed"] { animation: sheet-in 170ms ease-in reverse both; }
+  .lead-dialog-header { gap: 9px; padding: 18px 63px 18px var(--gutter); }
+  .lead-dialog h2 { font-size: clamp(27px, 6.9vw, 39px); }
+  .lead-dialog-header p { line-height: 1.4; }
+  .lead-dialog-body { padding: 16px var(--gutter) max(22px, calc(env(safe-area-inset-bottom) + 12px)); }
+  .dialog-close { right: var(--gutter); }
+  .lead-dialog-body .lead-form-compact, .lead-form-compact .form-pair { gap: 12px; }
+  @keyframes sheet-in {
+    from { opacity: .65; transform: translateY(50px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 @media (max-width: 500px) {
   .lead-form, .form-pair { gap: 19px; }
-  .lead-dialog { border-radius: 19px; }
-  .lead-dialog-header { gap: 9px; padding-block: 19px; }
-  .lead-dialog-body { padding-block: 17px 22px; }
   .lead-form-compact .form-pair { grid-template-columns: 1fr; }
 }

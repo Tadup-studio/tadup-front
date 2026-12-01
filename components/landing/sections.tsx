@@ -12,13 +12,13 @@ import { BsInstagram } from "react-icons/bs";
 
 export function Packs() {
   return (
-    <section id="packs" className="packs-section" aria-labelledby="packs-heading" data-cursor-accent>
+    <section id="packs" className="packs-section" aria-labelledby="packs-heading">
       <div className="container section-intro section-intro-centered">
         <span className="eyebrow">Packs</span>
         <h2 id="packs-heading" className="display">A path for every stage of your <span className="accent-pink">project</span></h2>
         <p className="section-copy">Not sure what you need? Choose the path that matches your goal. Every pack ends with deliverables you keep.</p>
       </div>
-      <PackCarousel>
+      <PackCarousel labels={packs.map(({ tag, title }) => title || tag)}>
         {packs.map(({ id, tag, title, text, icon, color }) => (
           <li className="pack-card" key={id}>
             <div className="pack-icon" aria-hidden="true">
@@ -41,7 +41,7 @@ export function Packs() {
 
 export function About() {
   return (
-    <section id="about" className="container about-section" aria-labelledby="about-heading" data-cursor-accent>
+    <section id="about" className="container about-section" aria-labelledby="about-heading">
       <div className="section-intro">
         <span className="eyebrow">About us</span>
         <h2 id="about-heading" className="display">We believe <span className="accent-yellow">ideas</span> deserve execution</h2>
@@ -125,7 +125,7 @@ export function Footer() {
       <div className="container footer-inner">
         <div className="footer-brand">
           <a href="#top" aria-label="TadUp home"><Art file="vector4.svg" height={52} width={124} className="wordmark" /></a>
-          <p>Bringing Ideas to Life</p>
+          <p>Where ideas get built</p>
         </div>
         <nav aria-label="Footer navigation">
           <a href="#services">Services</a><a href="#packs">Packs</a><a href="#events">Partners</a><a href="#contact">Contact</a>

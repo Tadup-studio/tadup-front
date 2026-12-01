@@ -7,7 +7,7 @@ const buildWord = "Build";
 export function Intro() {
   return (
     <div className="container intro">
-      <section className="hero" aria-labelledby="hero-heading" data-cursor-accent>
+      <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-shape hero-shape-left" aria-hidden="true">
           <span className="hero-emblem"><Art file="exclude.svg" width={77} height={78} eager /></span>
         </div>
@@ -15,7 +15,7 @@ export function Intro() {
           <span className="hero-emblem"><Art file="union.svg" width={69} height={68} eager /></span>
         </div>
         <div className="hero-content">
-          <span className="eyebrow eyebrow-wide hero-kicker">From Idea to Startup</span>
+          <span className="eyebrow eyebrow-wide hero-kicker">Where ideas get built</span>
           <div className="hero-headlines">
             <h1 id="hero-heading" className="hero-title">You have the <span className="hero-idea">idea&nbsp;?</span></h1>
             <p className="display hero-subtitle">Let’s build what comes next</p>
@@ -27,7 +27,7 @@ export function Intro() {
           </div>
         </div>
       </section>
-      <section aria-labelledby="problem-heading" data-cursor-accent>
+      <section aria-labelledby="problem-heading">
         <div className="section-intro problem-intro">
           <span className="eyebrow eyebrow-wide">The problem</span>
           <h2 id="problem-heading" className="display">

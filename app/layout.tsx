@@ -9,7 +9,7 @@ const raleway = localFont({
   display: "swap",
 });
 
-const title = "TadUp | From Idea to Startup";
+const title = "TadUp | Where ideas get built";
 const description = "TadUp helps students and founders turn ideas into businesses with startup consulting, branding, prototypes and software development. Start with a free Idea Discovery diagnostic.";
 const siteUrl = process.env.TADUP_SITE_URL;
 
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
   description,
   ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
   applicationName: "TadUp",
-  icons: { icon: { url: "/tadup/exclude.svg", type: "image/svg+xml" } },
+  icons: { icon: { url: "/tadup/favicon.svg", type: "image/svg+xml" } },
   openGraph: { type: "website", title, description, siteName: "TadUp", locale: "en_US", ...(siteUrl ? { url: siteUrl } : {}) },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    ...(siteUrl ? { images: [{ url: "/opengraph-image.png", alt: "TadUp. From Idea to Startup." }] } : {}),
+    ...(siteUrl ? { images: [{ url: "/opengraph-image.png", alt: "TadUp. Where ideas get built." }] } : {}),
   },
 };
 

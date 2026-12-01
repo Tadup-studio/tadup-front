@@ -1,6 +1,7 @@
 import { Art } from "@/components/art";
 import { LeadLink } from "@/components/lead/lead-provider";
 import { services } from "@/lib/content";
+import { ServiceIndex } from "./service-index";
 
 export function Services() {
   return (
@@ -8,13 +9,14 @@ export function Services() {
       <div className="container section-intro">
         <span className="eyebrow eyebrow-wide">Our services</span>
         <h2 id="services-heading" className="display">One studio. All the skills your project needs.</h2>
+        <ServiceIndex links={services.map(({ id, title }) => ({ id, title }))} />
       </div>
       <div className="services-stack">
         {services.map(({ id, title, summary, detail, purpose, color, images }, index) => (
-          <article className={`service-card tone-${color}`} key={id} style={{ "--card-width": `${1100 + index * 10}px` } as React.CSSProperties}>
+          <article className={`service-card tone-${color}`} id={`service-${id}`} tabIndex={-1} aria-labelledby={`service-${id}-heading`} key={id} style={{ "--card-width": `${1100 + index * 10}px` } as React.CSSProperties}>
             <div className="service-copy">
               <div className="service-heading">
-                <h3>{title}</h3>
+                <h3 id={`service-${id}-heading`}>{title}</h3>
                 <p>{summary}</p>
               </div>
               <span className="service-purpose">{purpose}</span>

@@ -3,7 +3,7 @@ export const business = {
   phone: { label: "+213 799 96 12 30", href: "tel:+213799961230" },
   linkedin: { label: "TadUp linkedin", href: "https://www.linkedin.com/company/tadup-company" },
   instagrame: { label: "TadUp instagram", href: "https://www.instagram.com/tadup__?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==" },
-  diagnostic: "A free 60–90 minute video call to clarify your idea, review your market and recommend your next step. You leave with a two-page summary.",
+  diagnostic: "A free call to clarify your idea, review your market and recommend your next step.",
 };
 
 export const navigation = [

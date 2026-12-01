@@ -4,27 +4,34 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Art } from "@/components/art";
 
-export function PackCarousel({ children }: { children: ReactNode }) {
+export function PackCarousel({ children, labels }: { children: ReactNode; labels: readonly string[] }) {
   const track = useRef<HTMLUListElement>(null);
+  const cardStep = useRef(0);
   const reduceMotion = useReducedMotion();
-  const [edges, setEdges] = useState({ start: true, end: false });
+  const [position, setPosition] = useState({ start: true, end: false, active: 0 });
 
   useEffect(() => {
     const element = track.current!;
     function measure() {
       const start = element.scrollLeft <= 2;
       const end = element.scrollLeft >= element.scrollWidth - element.clientWidth - 2;
-      setEdges((previous) => previous.start === start && previous.end === end ? previous : { start, end });
+      const active = start || !cardStep.current ? 0 : end ? labels.length - 1 : Math.min(labels.length - 1, Math.round(element.scrollLeft / cardStep.current));
+      setPosition((previous) => previous.start === start && previous.end === end && previous.active === active ? previous : { start, end, active });
     }
-    const observer = new ResizeObserver(measure);
+    function updateStep() {
+      const first = element.firstElementChild;
+      if (first) cardStep.current = parseFloat(getComputedStyle(first).width) + parseFloat(getComputedStyle(element).columnGap);
+      measure();
+    }
+    const observer = new ResizeObserver(updateStep);
     observer.observe(element);
-    measure();
+    updateStep();
     element.addEventListener("scroll", measure, { passive: true });
     return () => {
       observer.disconnect();
       element.removeEventListener("scroll", measure);
     };
-  }, []);
+  }, [labels.length]);
 
   useEffect(() => {
     if (reduceMotion || !track.current) return;
@@ -49,13 +56,16 @@ export function PackCarousel({ children }: { children: ReactNode }) {
     };
   }, [reduceMotion]);
 
+  function goTo(index: number) {
+    const element = track.current;
+    if (!element || !cardStep.current) return;
+    element.scrollTo({ left: index * cardStep.current, behavior: reduceMotion ? "instant" : "smooth" });
+  }
+
   function advance(direction: -1 | 1) {
     const element = track.current;
-    const card = element?.firstElementChild;
-    if (!element || !card) return;
-    const gap = parseFloat(getComputedStyle(element).columnGap);
-    const step = parseFloat(getComputedStyle(card).width) + gap;
-    element.scrollTo({ left: (Math.round(element.scrollLeft / step) + direction) * step, behavior: reduceMotion ? "instant" : "smooth" });
+    if (!element || !cardStep.current) return;
+    goTo(Math.round(element.scrollLeft / cardStep.current) + direction);
   }
 
   return (
@@ -64,17 +74,26 @@ export function PackCarousel({ children }: { children: ReactNode }) {
         {children}
       </ul>
       <div className="carousel-controls container">
-        {([-1, 1] as const).map((direction) => {
-          const previous = direction === -1;
-          return (
-            <motion.button key={direction} type="button" className="carousel-button" aria-label={previous ? "Previous pack" : "Next pack"}
-              aria-controls="pack-track" disabled={previous ? edges.start : edges.end} onClick={() => advance(direction)}
-              transition={{ type: "spring", stiffness: 460, damping: 27, mass: 0.55 }}
-              whileHover={reduceMotion ? undefined : { scale: 1.07, x: direction * 3 }} whileTap={reduceMotion ? undefined : { scale: 0.94 }}>
-              <Art file="akar-icons-arrow-right.svg" width={46} height={46} className={previous ? "carousel-back" : undefined} />
-            </motion.button>
-          );
-        })}
+        <div className="carousel-pages" role="group" aria-label="Choose a pack to view">
+          {labels.map((label, index) => (
+            <button key={label} type="button" className="carousel-page" aria-label={`Show ${label}`} aria-current={position.active === index ? "true" : undefined} aria-controls="pack-track" onClick={() => goTo(index)}>
+              <span aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <div className="carousel-arrows">
+          {([-1, 1] as const).map((direction) => {
+            const previous = direction === -1;
+            return (
+              <motion.button key={direction} type="button" className="carousel-button" aria-label={previous ? "Previous pack" : "Next pack"}
+                aria-controls="pack-track" disabled={previous ? position.start : position.end} onClick={() => advance(direction)}
+                transition={{ type: "spring", stiffness: 460, damping: 27, mass: 0.55 }}
+                whileHover={reduceMotion ? undefined : { scale: 1.07, x: direction * 3 }} whileTap={reduceMotion ? undefined : { scale: 0.94 }}>
+                <Art file="akar-icons-arrow-right.svg" width={46} height={46} className={previous ? "carousel-back" : undefined} />
+              </motion.button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

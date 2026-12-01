@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { trackCursorAccent, trackHeroPointer, trackServiceGalleries } from "./pointer-motion";
+import { useEffect } from "react";
+import { trackHeroPointer, trackServiceGalleries } from "./pointer-motion";
 import { animateAboutCards, animateProblemCards } from "./section-motion";
 
 export function LandingMotion() {
-  const cursor = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let disposed = false;
@@ -102,11 +100,9 @@ export function LandingMotion() {
         const hero = document.querySelector<HTMLElement>(".hero");
         const stopHero = hero ? trackHeroPointer(hero) : undefined;
         const stopGalleries = trackServiceGalleries(document.querySelectorAll<HTMLElement>(".service-gallery"));
-        const stopCursor = cursor.current ? trackCursorAccent(cursor.current) : undefined;
         return () => {
           stopHero?.();
           stopGalleries?.();
-          stopCursor?.();
         };
       });
       cleanup = () => media.revert();
@@ -128,10 +124,5 @@ export function LandingMotion() {
     };
   }, []);
 
-  return (
-    <div className="cursor-accent" ref={cursor} aria-hidden="true">
-      <span className="cursor-spark" />
-      <span className="cursor-diamond" />
-    </div>
-  );
+  return null;
 }

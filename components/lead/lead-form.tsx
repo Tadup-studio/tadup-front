@@ -102,18 +102,10 @@ function DiagnosticForm({
           <input {...register("phone")} {...fieldState("phone")} type="tel" autoComplete="tel" placeholder="+213" maxLength={32} />
           {errorMessage("phone")}
         </label>
-        <label className="field" htmlFor={`${id}-source`}>
-          <span>How did you hear about us?</span>
-          <select {...register("source")} {...fieldState("source")} defaultValue="" required>
-            <option value="" disabled>Select an option</option>
-            {referralSources.map((source) => <option key={source}>{source}</option>)}
-          </select>
-          {errorMessage("source")}
-        </label>
       </div>
       {!compact && (
         <fieldset className="project-stages">
-          <legend>Project stage <small>(optional)</small></legend>
+          <legend>Project stage</legend>
           <div>
             {projectStages.map((stage) => (
               <label key={stage}><input type="radio" value={stage} {...register("stage")} /><span>{stage}</span></label>
@@ -122,7 +114,7 @@ function DiagnosticForm({
         </fieldset>
       )}
       <label className="field" htmlFor={`${id}-interest`}>
-        <span>What are you interested in? <small>(optional)</small></span>
+        <span>What do you need? <small>(optional)</small></span>
         <select {...register("interest")} {...fieldState("interest")}>
           <option value="">Select a service or pack</option>
           {interests.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
@@ -138,7 +130,7 @@ function DiagnosticForm({
       )}
       <label className="newsletter">
         <input type="checkbox" {...register("newsletter")} />
-        <span>I’d like to receive the TadUp newsletter. <small>(optional)</small></span>
+        <span>By ticking this box, I consent to the given information being used to send me the newesletter.</span>
       </label>
       <button type="submit" className="button button-purple" disabled={isSubmitting || result === "sent"}>
         {isSubmitting ? "Submitting…" : result === "sent" ? "Request sent" : interest === "partnership" ? "Send partnership enquiry" : "Request a free diagnostic"}
