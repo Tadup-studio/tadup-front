@@ -1,0 +1,40 @@
+import { Art } from "@/components/art";
+import { LeadLink } from "@/components/lead/lead-provider";
+import { services } from "@/lib/content";
+
+export function Services() {
+  return (
+    <section id="services" className="services-section" aria-labelledby="services-heading">
+      <div className="container section-intro">
+        <span className="eyebrow eyebrow-wide">Our services</span>
+        <h2 id="services-heading" className="display">One studio. All the skills your project needs.</h2>
+      </div>
+      <div className="services-stack">
+        {services.map(({ id, title, summary, detail, purpose, color, images }, index) => (
+          <article className={`service-card tone-${color}`} key={id} style={{ "--card-width": `${1100 + index * 10}px` } as React.CSSProperties}>
+            <div className="service-copy">
+              <div className="service-heading">
+                <h3>{title}</h3>
+                <p>{summary}</p>
+              </div>
+              <span className="service-purpose">{purpose}</span>
+            </div>
+            <div className="service-gallery-row">
+              <div className="service-detail">
+                <p>{detail}</p>
+                <LeadLink interest={id} className="service-link" label={`Discuss this service (${title})`}>Discuss this service<span aria-hidden="true"> ↗</span></LeadLink>
+              </div>
+              <div className="service-gallery" aria-hidden="true">
+                {images.map((image) => (
+                  <div key={image} className="service-image-frame">
+                    <Art file={`rectangle${image}.webp`} width={165} height={211} className={`service-image service-image-${image}`} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

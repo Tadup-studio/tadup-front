@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# TadUp
 
-## Getting Started
+TadUp’s landing page presents the studio’s services and packs and gives visitors a way to request the free Idea Discovery diagnostic.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local URL printed by Next.js. Use `npm run lint`, `npx tsc --noEmit`, and `npm run build` to check the project. Set `TADUP_SITE_URL` to the final public origin before a production build so canonical and social sharing metadata use the right host.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/` contains the App Router entry point, metadata and CSS design tokens.
+- `components/landing/` contains the page sections, navigation, horizontal pack carousel and progress-based motion. ScrollTrigger is loaded only when motion is allowed.
+- `components/lead/` contains the delayed invitation, Radix dialog, shared form and production contact options.
+- `lib/content.ts` holds copy, services, packs and contact details. `lib/lead.ts` holds validation and timing. The artwork under `public/tadup/` comes from the landing design, with photographs served as WebP.
 
-## Learn More
+The display font is Affinik where installed locally, with Raleway as the fallback. Apply a licensed Affinik webfont to the display token when that file is available. The Events link opens the workshop and partnership section. The footer uses the verified email and phone in the catalogue.
 
-To learn more about Next.js, take a look at the following resources:
+## Lead submission
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Development validates the form and runs an in-memory mock. Production uses the catalogue email and phone links, and the email’s subject reflects the selected service or pack. The browser stores only a session flag and a dismissal timestamp. The invitation thresholds are configurable in `leadPromptConfig`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To connect a submission service, replace the production `null` in `lib/lead-submission.ts` with a `LeadSubmissionAdapter`. Forward the supplied abort signal and report `sent` only after a confirmed submission. Keep CRM credentials on the receiving server, validate incoming data there, and use the independent newsletter opt-in only for newsletter subscriptions. The app currently has no submission endpoint.
