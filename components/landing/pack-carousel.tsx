@@ -26,6 +26,29 @@ export function PackCarousel({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (reduceMotion || !track.current) return;
+    const cards = track.current.querySelectorAll<HTMLElement>(".pack-card");
+    const visibilityThreshold = 0.42;
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.intersectionRatio >= visibilityThreshold).forEach(({ target }, index) => {
+        if (!(target instanceof HTMLElement)) return;
+        target.style.setProperty("--pack-entry-delay", `${index * 65}ms`);
+        target.dataset.packVisible = "";
+        observer.unobserve(target);
+      });
+    }, { threshold: visibilityThreshold });
+
+    cards.forEach((card) => observer.observe(card));
+    return () => {
+      observer.disconnect();
+      cards.forEach((card) => {
+        delete card.dataset.packVisible;
+        card.style.removeProperty("--pack-entry-delay");
+      });
+    };
+  }, [reduceMotion]);
+
   function advance(direction: -1 | 1) {
     const element = track.current;
     const card = element?.firstElementChild;
@@ -46,7 +69,8 @@ export function PackCarousel({ children }: { children: ReactNode }) {
           return (
             <motion.button key={direction} type="button" className="carousel-button" aria-label={previous ? "Previous pack" : "Next pack"}
               aria-controls="pack-track" disabled={previous ? edges.start : edges.end} onClick={() => advance(direction)}
-              whileHover={reduceMotion ? undefined : { scale: 1.07 }} whileTap={reduceMotion ? undefined : { scale: 0.94 }}>
+              transition={{ type: "spring", stiffness: 460, damping: 27, mass: 0.55 }}
+              whileHover={reduceMotion ? undefined : { scale: 1.07, x: direction * 3 }} whileTap={reduceMotion ? undefined : { scale: 0.94 }}>
               <Art file="akar-icons-arrow-right.svg" width={46} height={46} className={previous ? "carousel-back" : undefined} />
             </motion.button>
           );

@@ -7,27 +7,27 @@ const buildWord = "Build";
 export function Intro() {
   return (
     <div className="container intro">
-      <section className="hero" aria-labelledby="hero-heading">
+      <section className="hero" aria-labelledby="hero-heading" data-cursor-accent>
         <div className="hero-shape hero-shape-left" aria-hidden="true">
-          <Art file="exclude.svg" width={77} height={78} eager />
+          <span className="hero-emblem"><Art file="exclude.svg" width={77} height={78} eager /></span>
         </div>
         <div className="hero-shape hero-shape-right" aria-hidden="true">
-          <Art file="union.svg" width={69} height={68} eager />
+          <span className="hero-emblem"><Art file="union.svg" width={69} height={68} eager /></span>
         </div>
         <div className="hero-content">
           <span className="eyebrow eyebrow-wide hero-kicker">From Idea to Startup</span>
           <div className="hero-headlines">
-            <h1 id="hero-heading" className="hero-title">You have the <span>idea&nbsp;?</span></h1>
+            <h1 id="hero-heading" className="hero-title">You have the <span className="hero-idea">idea&nbsp;?</span></h1>
             <p className="display hero-subtitle">Let’s build what comes next</p>
           </div>
           <p className="section-copy hero-copy">TadUp is a studio for students and project founders. We turn your idea into a{" "}<br className="hero-copy-break" />business plan, a brand, a prototype and a pitch, with a team that builds alongside you.</p>
           <div className="hero-actions flex flex-wrap justify-center gap-4">
-            <LeadLink className="button button-yellow hero-cta">Start your project<Arrow /></LeadLink>
+            <LeadLink className="button button-yellow hero-cta"><span className="hero-cta-content">Start your project<Arrow /></span></LeadLink>
             <a href="#services" className="button button-purple hero-secondary">Our services</a>
           </div>
         </div>
       </section>
-      <section aria-labelledby="problem-heading">
+      <section aria-labelledby="problem-heading" data-cursor-accent>
         <div className="section-intro problem-intro">
           <span className="eyebrow eyebrow-wide">The problem</span>
           <h2 id="problem-heading" className="display">

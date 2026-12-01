@@ -4,10 +4,15 @@ import { LeadForm } from "@/components/lead/lead-form";
 import { business, faqs, packs, values } from "@/lib/content";
 import { diagnosticEmail } from "@/lib/lead";
 import { PackCarousel } from "./pack-carousel";
+import {FiMail} from "react-icons/fi";
+import { LuPhone } from "react-icons/lu";
+import { LiaLinkedin } from "react-icons/lia";
+import { BsInstagram } from "react-icons/bs";
+
 
 export function Packs() {
   return (
-    <section id="packs" className="packs-section" aria-labelledby="packs-heading">
+    <section id="packs" className="packs-section" aria-labelledby="packs-heading" data-cursor-accent>
       <div className="container section-intro section-intro-centered">
         <span className="eyebrow">Packs</span>
         <h2 id="packs-heading" className="display">A path for every stage of your <span className="accent-pink">project</span></h2>
@@ -36,7 +41,7 @@ export function Packs() {
 
 export function About() {
   return (
-    <section id="about" className="container about-section" aria-labelledby="about-heading">
+    <section id="about" className="container about-section" aria-labelledby="about-heading" data-cursor-accent>
       <div className="section-intro">
         <span className="eyebrow">About us</span>
         <h2 id="about-heading" className="display">We believe <span className="accent-yellow">ideas</span> deserve execution</h2>
@@ -126,8 +131,18 @@ export function Footer() {
           <a href="#services">Services</a><a href="#packs">Packs</a><a href="#events">Partners</a><a href="#contact">Contact</a>
         </nav>
         <div className="footer-contact">
-          <a href={diagnosticEmail()}>Email TadUp</a>
-          <a href={business.phone.href}>Call TadUp</a>
+          <a href={diagnosticEmail()}>
+            <FiMail className="footer-icon size-6" />
+          </a>
+          <a href={business.phone.href}>
+            <LuPhone className="footer-icon size-6" />
+          </a>
+          <a href={business.linkedin.href} target="_blank" rel="noopener noreferrer">
+            <LiaLinkedin className="footer-icon size-8" />
+          </a>
+          <a href={business.instagrame.href} target="_blank" rel="noopener noreferrer">
+            <BsInstagram className="footer-icon size-6" />
+          </a>
         </div>
         <small>© TadUp, 2026</small>
       </div>
