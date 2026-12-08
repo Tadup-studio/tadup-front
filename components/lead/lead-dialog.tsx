@@ -60,7 +60,6 @@ export default function LeadDialog({ open, interest, onDismiss, restoreFocus }: 
             </Dialog.Close>
           </div>
           <div className="lead-dialog-header">
-            <span className="eyebrow">{isPartner ? "Work with TadUp" : "From Idea to Startup"}</span>
             <Dialog.Title id="lead-dialog-title" tabIndex={-1}>
               {isPartner ? "Become a partner" : "Start with a free diagnostic."}
             </Dialog.Title>

@@ -10,7 +10,7 @@ export const navigation = [
   { label: "Solutions", href: "#solutions" },
   { label: "Services", href: "#services" },
   { label: "Packs", href: "#packs" },
-  { label: "Events", href: "#events" },
+  { label: "Partners", href: "#partners" },
   { label: "About", href: "#about" },
 ];
 
@@ -67,11 +67,11 @@ export const services = [
 ] as const;
 
 export const packs = [
-  { id: "student", tag: "Student", title: "PFE to Prototype", text: "Graduate and prepare your Startup Label with a prototype, a file and a pitch.", icon: ["frame63.svg"], color: "yellow" },
-  { id: "idea", tag: "Idea", title: "Idea to Business", text: "Test your idea, define your model and get a clear plan.", icon: ["vector1.svg", "group.svg"], color: "pink" },
-  { id: "brand", tag: "Brand", title: "Brand Launch", text: "Name, identity and a brand kit ready to use.", icon: ["frame64.svg"], color: "yellow" },
-  { id: "build", tag: "Build", title: "Startup MVP", text: "Prototype, MVP, landing page and pitch deck for your launch.", icon: ["frame65.svg"], color: "pink" },
-  { id: "single-service", tag: "Single Service", title: "", text: "You know what you need? Pick it directly.", icon: ["vector2.svg", "group1.svg"], color: "yellow" },
+  { id: "build", tag: "Startup MVP", title: "", text: "Prototype, MVP, landing page and pitch deck for your launch.", icon: ["frame65.svg"], color: "pink" },
+  { id: "student", tag: "PFE to Prototype", title:"", text: "Graduate and prepare your Startup Label with a prototype, a file and a pitch.", icon: ["frame63.svg"], color: "yellow" },
+  { id: "idea", tag: "Idea to Business", title: "", text: "Test your idea, define your model and get a clear plan.", icon: ["vector1.svg", "group.svg"], color: "pink" },
+  { id: "brand", tag: "Brand Launch", title: "", text: "Name, identity and a brand kit ready to use.", icon: ["frame64.svg"], color: "yellow" },
+  { id: "single-service", tag: "Single Service", title: "", text: "You know what you need? Pick it directly.", icon: ["vector1.svg", "group1.svg"], color: "pink" },
 ] as const;
 
 export const values = [

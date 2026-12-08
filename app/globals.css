@@ -221,16 +221,7 @@ button, select { cursor: pointer; }
 .section-intro-centered .section-copy { max-width: 800px; }
 .problem-intro { margin-bottom: 52px; }
 .problem-intro h2 { padding-block: 10px 1px; }
-.negation { display: inline-block; position: relative; }
-.negation-stroke {
-  position: absolute;
-  pointer-events: none;
-  height: 1.55em;
-  width: auto;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -62%);
-}
+.problem-emphasis { display: inline-block; }
 .build-word { position: relative; display: inline-block; white-space: nowrap; }
 .build-letter { display: inline-block; transform-origin: center bottom; }
 .problem-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -630,8 +621,8 @@ button, select { cursor: pointer; }
   .pack-heading p { margin-top: 6px; }
   .pack-description { padding-top: 16px; margin-bottom: 16px; }
   .button-small { min-height: 44px; }
-  .carousel-controls { margin-top: 2px; justify-content: space-between; align-items: center; gap: 8px; }
-  .carousel-arrows { gap: 8px; }
+  .carousel-controls { margin-top: 2px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .carousel-arrows { gap: 8px; margin-inline-start: auto; }
   .carousel-button { width: 44px; }
   .carousel-button img { width: 34px; }
   .carousel-pages { display: flex; align-items: center; }

@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Art } from "@/components/art";
 
+const rotationDelay = 400;
+
 export function PackCarousel({ children, labels }: { children: ReactNode; labels: readonly string[] }) {
   const track = useRef<HTMLUListElement>(null);
   const cardStep = useRef(0);
@@ -32,6 +34,54 @@ export function PackCarousel({ children, labels }: { children: ReactNode; labels
       element.removeEventListener("scroll", measure);
     };
   }, [labels.length]);
+
+  useEffect(() => {
+    const element = track.current;
+    if (!element) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const visibilityThreshold = 0.2;
+    let inView = false;
+    let timer: number | undefined;
+
+    const rotate = () => {
+      const maxScroll = element.scrollWidth - element.clientWidth;
+      const step = cardStep.current;
+      if (step > 0 && maxScroll > 2 && !element.querySelector(":focus-visible")) {
+        const current = element.scrollLeft;
+        const left = current >= maxScroll - 2 ? 0 : (Math.round(current / step) + 1) * step;
+        element.scrollTo({ left, behavior: "smooth" });
+      }
+      schedule();
+    };
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (inView && !document.hidden && !motionPreference.matches) {
+        timer = window.setTimeout(rotate, rotationDelay);
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= visibilityThreshold;
+      schedule();
+    }, { threshold: visibilityThreshold });
+    observer.observe(element);
+    element.addEventListener("scroll", schedule, { passive: true });
+    element.addEventListener("pointerdown", schedule, { passive: true });
+    element.addEventListener("focusout", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    motionPreference.addEventListener("change", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+      element.removeEventListener("scroll", schedule);
+      element.removeEventListener("pointerdown", schedule);
+      element.removeEventListener("focusout", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+      motionPreference.removeEventListener("change", schedule);
+    };
+  }, []);
 
   useEffect(() => {
     if (reduceMotion || !track.current) return;

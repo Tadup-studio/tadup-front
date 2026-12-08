@@ -59,11 +59,11 @@ export function About() {
   );
 }
 
-export function Events() {
+export function Partners() {
   return (
-    <section id="events" className="container partnership" aria-labelledby="events-heading">
+    <section id="partners" className="container partnership" aria-labelledby="partners-heading">
       <div className="partnership-copy">
-        <h2 id="events-heading">Incubators, universities and clubs: let’s build together!</h2>
+        <h2 id="partners-heading">Incubators, universities and clubs: let’s build together!</h2>
         <p className="section-copy">We run workshops, competitions and support programs with incubators, universities and student clubs. Let’s design a partnership that fits your members.</p>
         <LeadLink interest="partnership" className="button button-glass">Become a partner<Arrow variant="partner" /></LeadLink>
       </div>
@@ -128,7 +128,7 @@ export function Footer() {
           <p>Where ideas get built</p>
         </div>
         <nav aria-label="Footer navigation">
-          <a href="#services">Services</a><a href="#packs">Packs</a><a href="#events">Partners</a><a href="#contact">Contact</a>
+          <a href="#services">Services</a><a href="#packs">Packs</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
         </nav>
         <div className="footer-contact">
           <a href={diagnosticEmail()}>

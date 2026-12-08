@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 const brandStrokes = {
-  negation: { file: "negation.svg#negation-stroke", width: 89.0173, height: 74.5053 },
   partnership: { file: "line13.svg#line-13", width: 164.098, height: 209.546 },
   contact: { file: "line15.svg#line-15", width: 862.006, height: 626.997 },
 } as const;

@@ -29,6 +29,16 @@ export function LandingMotion() {
           });
         }
 
+        const problemEmphasis = document.querySelector(".problem-emphasis");
+        if (problemEmphasis) {
+          gsap.timeline({
+            delay: 0.15,
+            scrollTrigger: { trigger: problemEmphasis, start: "top 88%", once: true },
+          })
+            .to(problemEmphasis, { y: -4, scale: 1.06, duration: 0.24, ease: "power2.out" })
+            .to(problemEmphasis, { y: 0, scale: 1, duration: 0.38, ease: "power2.inOut", clearProps: "transform" });
+        }
+
         animateProblemCards(gsap);
         animateAboutCards(gsap);
 
@@ -43,19 +53,15 @@ export function LandingMotion() {
         }
 
         for (const stroke of document.querySelectorAll<SVGUseElement>("[data-brand-stroke]")) {
-          const isNegation = stroke.dataset.brandStroke === "negation";
-          const trigger = isNegation ? stroke.closest("h2") : stroke.ownerSVGElement;
-          if (!trigger) continue;
-
-          const bounds = trigger.getBoundingClientRect();
-          if (isNegation ? bounds.bottom <= 0 : bounds.top <= window.innerHeight) continue;
+          const trigger = stroke.ownerSVGElement;
+          if (!trigger || trigger.getBoundingClientRect().top <= window.innerHeight) continue;
 
           gsap.timeline({
-            scrollTrigger: { trigger, start: isNegation ? "top 88%" : "top bottom", once: true },
+            scrollTrigger: { trigger, start: "top bottom", once: true },
           }).fromTo(stroke, { strokeDasharray: "1.035 1.09", strokeDashoffset: 1.04, autoRound: false }, {
-            strokeDashoffset: 0, autoRound: false, duration: isNegation ? 0.56 : 1.25, ease: "power2.out",
-            immediateRender: isNegation, clearProps: "strokeDasharray,strokeDashoffset",
-          }, isNegation ? 0.5 : 0);
+            strokeDashoffset: 0, autoRound: false, duration: 1.25, ease: "power2.out",
+            immediateRender: false, clearProps: "strokeDasharray,strokeDashoffset",
+          });
         }
 
         const faq = document.getElementById("faq");

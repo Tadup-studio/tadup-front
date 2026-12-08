@@ -1,5 +1,4 @@
 import { Art } from "@/components/art";
-import { LeadLink } from "@/components/lead/lead-provider";
 import { services } from "@/lib/content";
 import { ServiceIndex } from "./service-index";
 
@@ -24,7 +23,6 @@ export function Services() {
             <div className="service-gallery-row">
               <div className="service-detail">
                 <p>{detail}</p>
-                <LeadLink interest={id} className="service-link" label={`Discuss this service (${title})`}>Discuss this service<span aria-hidden="true"> ↗</span></LeadLink>
               </div>
               <div className="service-gallery" aria-hidden="true">
                 {images.map((image) => (

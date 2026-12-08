@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { useForm } from "react-hook-form";
 import { business } from "@/lib/content";
 import {
-  diagnosticEmail, interests, leadSchema, projectStages,
+  diagnosticEmail, leadSchema, packInterests, projectStages, serviceInterests,
   type Lead, type LeadInterest,
 } from "@/lib/lead";
 import { leadSubmissionAdapter } from "@/lib/lead-submission";
@@ -68,8 +68,8 @@ export function LeadForm({ interest, compact = false }: { interest?: LeadInteres
       </div>
       <div className="form-pair">
         <label className="field" htmlFor={`${id}-phone`}>
-          <span>Phone number <small>(optional)</small></span>
-          <input {...register("phone")} {...fieldState("phone")} type="tel" autoComplete="tel" placeholder="+213" maxLength={32} />
+          <span>Phone number</span>
+          <input {...register("phone")} {...fieldState("phone")} type="tel" autoComplete="tel" placeholder="+213" required maxLength={32} />
           {errorMessage("phone")}
         </label>
       </div>
@@ -87,7 +87,10 @@ export function LeadForm({ interest, compact = false }: { interest?: LeadInteres
         <span>What do you need? <small>(optional)</small></span>
         <select {...register("interest")} {...fieldState("interest")}>
           <option value="">Select a service or pack</option>
-          {interests.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
+          {serviceInterests.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
+          <optgroup label="Packs">
+            {packInterests.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
+          </optgroup>
         </select>
         {errorMessage("interest")}
       </label>

@@ -1,4 +1,4 @@
-import { Arrow, Art, BrandStroke } from "@/components/art";
+import { Arrow, Art } from "@/components/art";
 import { LeadLink } from "@/components/lead/lead-provider";
 import { problems, steps } from "@/lib/content";
 
@@ -31,7 +31,7 @@ export function Intro() {
         <div className="section-intro problem-intro">
           <span className="eyebrow eyebrow-wide">The problem</span>
           <h2 id="problem-heading" className="display">
-            Most great ideas <span className="accent-pink negation">Never<BrandStroke name="negation" className="negation-stroke" /></span> leave the notebook
+            Most great ideas <span className="accent-pink problem-emphasis">Never</span> leave the notebook
           </h2>
         </div>
         <div className="problem-grid">

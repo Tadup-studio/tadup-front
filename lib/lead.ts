@@ -1,11 +1,22 @@
 import { z } from "zod";
-import { business, packs, services } from "./content";
+import { business, packs } from "./content";
 
-export const interests = [
-  ...services.map(({ id, title }) => ({ id, label: title })),
-  ...packs.map(({ id, tag, title }) => ({ id, label: title || tag })),
+export const serviceInterests = [
   { id: "partnership", label: "Events & Partnerships" },
+  { id: "startup-consulting", label: "Startup Consulting" },
+  { id: "business-model-canvas", label: "Business Model Canvas" },
+  { id: "market-research", label: "Market Research" },
+  { id: "financial-forecast", label: "Business Model & Financial Forecast" },
+  { id: "brand-kit", label: "Complete Brand Kit" },
+  { id: "pitch-deck", label: "Pitch Deck" },
+  { id: "marketing-strategy", label: "Marketing Strategy" },
+  { id: "landing-page", label: "Landing Page" },
+  { id: "ui-ux-prototype", label: "Clickable UI/UX Prototype" },
+  { id: "web-mobile-mvp", label: "Web or Mobile MVP" },
 ] as const;
+
+export const packInterests = packs.map(({ id, tag, title }) => ({ id, label: title || tag }));
+const interests = [...serviceInterests, ...packInterests];
 
 export type LeadInterest = (typeof interests)[number]["id"];
 
@@ -14,7 +25,10 @@ export const projectStages = ["Idea", "Prototype", "Already launched"] as const;
 export const leadSchema = z.object({
   name: z.string().trim().min(2, "Enter your full name.").max(120),
   email: z.string().trim().pipe(z.email("Enter a valid email address.").max(254)),
-  phone: z.string().trim().refine((value) => !value || (/^\+?[\d ().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""))), "Enter a valid phone number."),
+  phone: z.string().trim()
+    .min(1, { error: "Enter your phone number.", abort: true })
+    .max(32, { error: "Enter a valid phone number.", abort: true })
+    .refine((value) => /^\+?[\d ().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, "")), "Enter a valid phone number."),
   stage: z.union([z.literal(""), z.enum(projectStages)]),
   interest: z.string().refine((value) => !value || interests.some(({ id }) => id === value), "Select a listed service or pack."),
   description: z.string().trim().max(1500, "Keep the description under 1,500 characters."),
