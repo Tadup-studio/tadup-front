@@ -22,6 +22,10 @@
   background: linear-gradient(45deg, transparent 50%, var(--deep-purple) 50%) calc(100% - 17px) center / 5px 5px no-repeat,
     linear-gradient(135deg, var(--deep-purple) 50%, transparent 50%) calc(100% - 12px) center / 5px 5px no-repeat;
 }
+[dir="rtl"] .field select {
+  padding-inline: 12px 34px;
+  background-position: 12px center, 17px center;
+}
 .field :is(input, select, textarea)[aria-invalid="true"] { border-color: #a10b42; }
 .field-error { color: #a10b42; }
 .project-stages { min-width: 0; }
@@ -35,7 +39,10 @@
 .newsletter { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; font-size: 14px; cursor: pointer; }
 .newsletter input { margin-top: 2px; min-width: 17px; height: 17px; accent-color: var(--deep-purple); }
 .lead-form .button { width: 100%; border-radius: 17px; }
-.form-status { font-size: 15px; line-height: 1.5; }
+.form-status { padding: 12px 14px; border: 1px solid; border-radius: 12px; font-size: 15px; line-height: 1.5; font-weight: 600; }
+.form-status-success { color: #145735; background: #e4f6eb; border-color: #5e9b76; }
+.form-status-error { color: #991c40; background: #fff0f3; border-color: #c36f89; }
+.form-status-demo { color: var(--deep-purple); background: #f0ebfa; border-color: #b4a0ce; }
 .form-status a { text-decoration: underline; text-underline-offset: 4px; }
 
 .lead-overlay { position: fixed; z-index: 30; inset: 0; background: #14042abd; }
@@ -59,7 +66,7 @@
   display: grid;
   gap: 13px;
   padding: 27px max(7%, 24px) 25px;
-  padding-right: max(12%, 54px);
+  padding-inline-end: max(12%, 54px);
   color: var(--cream-main);
   background: var(--deep-purple);
 }
@@ -67,12 +74,13 @@
 .lead-dialog h2 { font: 700 clamp(30px, 5vw, 43px) / 1.05 var(--display-font); letter-spacing: -.02em; text-wrap: balance; }
 .lead-dialog-header p { font-size: 16px; line-height: 1.45; }
 .dialog-actions { position: sticky; top: 0; z-index: 1; height: 0; }
-.dialog-close { position: absolute; top: 15px; right: 15px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff70; border-radius: 50%; color: var(--cream-main); background: var(--deep-purple); font: 30px / 1 Arial, sans-serif; }
+.dialog-close { position: absolute; top: 15px; inset-inline-end: 15px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff70; border-radius: 50%; color: var(--cream-main); background: var(--deep-purple); font: 30px / 1 Arial, sans-serif; }
 .dialog-close:hover { background: #4c2381; }
 .dialog-close:focus-visible { outline-color: var(--vibrant-yellow); }
 .lead-dialog-body { padding: 24px max(7%, 20px) 28px; }
 .lead-form-compact, .lead-form-compact .form-pair { gap: 15px; }
 .lead-form-compact .form-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lead-form-compact .form-pair:has(input[type="tel"]) { grid-template-columns: 1fr; }
 
 .lead-overlay[data-state="open"] { animation: overlay-in 260ms ease-out both; }
 .lead-overlay[data-state="closed"] { animation: overlay-in 150ms ease-out reverse both; }
@@ -94,11 +102,11 @@
   }
   .lead-dialog[data-state="open"] { animation: sheet-in 340ms var(--ease-out) both; }
   .lead-dialog[data-state="closed"] { animation: sheet-in 170ms ease-in reverse both; }
-  .lead-dialog-header { gap: 9px; padding: 18px 63px 18px var(--gutter); }
+  .lead-dialog-header { gap: 9px; padding-block: 18px; padding-inline: var(--gutter) 63px; }
   .lead-dialog h2 { font-size: clamp(27px, 6.9vw, 39px); }
   .lead-dialog-header p { line-height: 1.4; }
   .lead-dialog-body { padding: 16px var(--gutter) max(22px, calc(env(safe-area-inset-bottom) + 12px)); }
-  .dialog-close { right: var(--gutter); }
+  .dialog-close { inset-inline-end: var(--gutter); }
   .lead-dialog-body .lead-form-compact, .lead-form-compact .form-pair { gap: 12px; }
   @keyframes sheet-in {
     from { opacity: .65; transform: translateY(50px); }

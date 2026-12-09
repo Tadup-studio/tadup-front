@@ -9,7 +9,6 @@ import { MobileLeadDock } from "@/components/lead/mobile-lead-dock";
 export default function Home() {
   return (
     <LeadProvider>
-      <a className="skip-link" href="#main-content">Skip to content</a>
       <div id="top" />
       <Navigation />
       <main id="main-content" tabIndex={-1}>

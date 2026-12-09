@@ -3,7 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
+import { useSiteLanguage } from "@/components/use-site-language";
 import { business } from "@/lib/content";
+import { leadCopy, translatedInterests } from "@/lib/lead-copy";
 import {
   diagnosticEmail, leadSchema, packInterests, projectStages, serviceInterests,
   type Lead, type LeadInterest,
@@ -15,6 +17,8 @@ const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 export function LeadForm({ interest, compact = false }: { interest?: LeadInterest; compact?: boolean }) {
+  const language = useSiteLanguage();
+  const copy = leadCopy[language];
   // Wait until the browser can handle validation and submission.
   const hydrated = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const id = useId();
@@ -44,73 +48,85 @@ export function LeadForm({ interest, compact = false }: { interest?: LeadInteres
     }
   }
 
-  function fieldState(field: keyof Lead) {
-    return { id: `${id}-${field}`, "aria-invalid": !!errors[field], "aria-describedby": errors[field] ? `${id}-${field}-error` : undefined };
+  function fieldState(field: keyof Lead, hint?: string) {
+    const describedBy = [hint, errors[field] ? `${id}-${field}-error` : undefined].filter(Boolean).join(" ");
+    return { id: `${id}-${field}`, "aria-invalid": !!errors[field], "aria-describedby": describedBy || undefined };
   }
 
   function errorMessage(field: keyof Lead) {
-    return errors[field] && <span className="field-error" id={`${id}-${field}-error`} role="alert">{errors[field]?.message}</span>;
+    if (!errors[field]) return null;
+    const key = errors[field]?.message as keyof typeof copy.validation;
+    return <span className="field-error" id={`${id}-${field}-error`} role="alert">{copy.validation[key] ?? copy.validation.invalidField}</span>;
   }
 
   return (
     <form className={compact ? "lead-form lead-form-compact" : "lead-form"} onSubmit={(event) => void handleSubmit(submit)(event)} noValidate aria-busy={isSubmitting}>
       <div className="form-pair">
         <label className="field" htmlFor={`${id}-name`}>
-          <span>Full name</span>
-          <input {...register("name")} {...fieldState("name")} autoComplete="name" placeholder="Your name" required maxLength={120} />
+          <span>{copy.name}</span>
+          <input {...register("name")} {...fieldState("name")} autoComplete="name" placeholder={copy.namePlaceholder} required maxLength={120} />
           {errorMessage("name")}
         </label>
         <label className="field" htmlFor={`${id}-email`}>
-          <span>Email address</span>
-          <input {...register("email")} {...fieldState("email")} type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
+          <span>{copy.email}</span>
+          <input {...register("email")} {...fieldState("email")} type="email" dir="ltr" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
           {errorMessage("email")}
         </label>
       </div>
       <div className="form-pair">
         <label className="field" htmlFor={`${id}-phone`}>
-          <span>Phone number</span>
-          <input {...register("phone")} {...fieldState("phone")} type="tel" autoComplete="tel" placeholder="+213" required maxLength={32} />
+          <span>{copy.phone}</span>
+          <input {...register("phone")} {...fieldState("phone", `${id}-phone-hint`)} type="tel" dir="ltr" autoComplete="tel" required maxLength={32} />
+          <small id={`${id}-phone-hint`}>{copy.phoneExample} <bdi dir="ltr">0550 00 00 00 / +213 550 00 00 00</bdi></small>
           {errorMessage("phone")}
         </label>
       </div>
       {!compact && (
         <fieldset className="project-stages">
-          <legend>Project stage</legend>
+          <legend>{copy.stage}</legend>
           <div>
             {projectStages.map((stage) => (
-              <label key={stage}><input type="radio" value={stage} {...register("stage")} /><span>{stage}</span></label>
+              <label key={stage}><input type="radio" value={stage} {...register("stage")} /><span>{copy.stages[stage]}</span></label>
             ))}
           </div>
         </fieldset>
       )}
       <label className="field" htmlFor={`${id}-interest`}>
-        <span>What do you need? <small>(optional)</small></span>
+        <span>{copy.interest} <small>{copy.optional}</small></span>
         <select {...register("interest")} {...fieldState("interest")}>
-          <option value="">Select a service or pack</option>
-          {serviceInterests.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
-          <optgroup label="Packs">
-            {packInterests.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
+          <option value="">{copy.interestPlaceholder}</option>
+          {serviceInterests.map(({ id, label }) => <option value={id} key={id}>{language === "en" ? label : translatedInterests[language][id]}</option>)}
+          <optgroup label={copy.packs}>
+            {packInterests.map(({ id, label }) => <option value={id} key={id}>{language === "en" ? label : translatedInterests[language][id]}</option>)}
           </optgroup>
         </select>
         {errorMessage("interest")}
       </label>
       {!compact && (
         <label className="field" htmlFor={`${id}-description`}>
-          <span>Short description <small>(optional)</small></span>
+          <span>{copy.description} <small>{copy.optional}</small></span>
           <textarea {...register("description")} {...fieldState("description")} rows={4} maxLength={1500} />
           {errorMessage("description")}
         </label>
       )}
       <label className="newsletter">
         <input type="checkbox" {...register("newsletter")} />
-        <span>By ticking this box, I consent to the given information being used to send me the newesletter.</span>
+        <span>{copy.newsletter}</span>
       </label>
       <button type="submit" className="button button-purple" disabled={!hydrated || isSubmitting || result === "sent"}>
-        {isSubmitting ? "Submitting…" : result === "sent" ? "Request sent" : interest === "partnership" ? "Send partnership enquiry" : "Request a free diagnostic"}
+        {isSubmitting ? copy.submitting : result === "sent" ? copy.sent : interest === "partnership" ? copy.submitPartner : copy.submit}
       </button>
-      {result === "demo" && <p className="form-status" role="status">Demo validated. To reach TadUp, <a href={diagnosticEmail(interest)}>send an email</a> or <a href={business.phone.href}>call the studio</a>.</p>}
-      {result === "sent" && <p className="form-status" role="status">Your request has been sent. TadUp will be in touch by email.</p>}
-      {result === "error" && <p className="form-status field-error" role="alert">Submission failed. Try again or <a href={diagnosticEmail(interest)}>email TadUp</a>.</p>}
+      {result === "demo" && (
+        <p className="form-status form-status-demo" role="status">
+          {copy.demo} <a href={diagnosticEmail(interest)}>{copy.emailTadUp}</a> · <a href={business.phone.href}>{copy.callTadUp}</a>
+        </p>
+      )}
+      {result === "sent" && <p className="form-status form-status-success" role="status">{copy.success}</p>}
+      {result === "error" && (
+        <p className="form-status form-status-error" role="alert">
+          {copy.error} <a href={diagnosticEmail(interest)}>{copy.emailTadUp}</a>
+        </p>
+      )}
     </form>
   );
 }

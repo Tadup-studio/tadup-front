@@ -6,13 +6,7 @@ export const business = {
   diagnostic: "A free call to clarify your idea, review your market and recommend your next step.",
 };
 
-export const navigation = [
-  { label: "Solutions", href: "#solutions" },
-  { label: "Services", href: "#services" },
-  { label: "Packs", href: "#packs" },
-  { label: "Partners", href: "#partners" },
-  { label: "About", href: "#about" },
-];
+export const navigation = ["#solutions", "#services", "#packs", "#partners", "#about"] as const;
 
 export const problems = [
   { title: "No clear direction", text: "You are not sure which step comes first, or if the idea can really work.", icon: "frame59.svg" },

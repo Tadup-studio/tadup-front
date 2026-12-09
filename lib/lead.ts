@@ -22,16 +22,33 @@ export type LeadInterest = (typeof interests)[number]["id"];
 
 export const projectStages = ["Idea", "Prototype", "Already launched"] as const;
 
+export const leadLanguages = { en: "English", fr: "French", ar: "Arabic" } as const;
+export type LeadLanguage = keyof typeof leadLanguages;
+
+function normalizePhoneDigits(phone: string) {
+  return phone.replace(/[٠-٩۰-۹]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(digit) % 10));
+}
+
+function isValidPhone(phone: string) {
+  const number = phone.replace(/[\s().-]/g, "").replace(/^00/, "+");
+  const national = /^(?:\+213|0)(.*)$/.exec(number);
+  // Algerian mobile and non-geographic numbers have nine digits after the prefix.
+  // Geographic landlines have eight.
+  if (national) return /^(?:[5-9]\d{8}|[234]\d{7})$/.test(national[1]);
+  return /^\+[1-9]\d{6,14}$/.test(number);
+}
+
 export const leadSchema = z.object({
-  name: z.string().trim().min(2, "Enter your full name.").max(120),
-  email: z.string().trim().pipe(z.email("Enter a valid email address.").max(254)),
+  name: z.string().trim().min(2, "nameRequired").max(120, "nameTooLong"),
+  email: z.string().trim().pipe(z.email("emailInvalid").max(254, "emailInvalid")),
   phone: z.string().trim()
-    .min(1, { error: "Enter your phone number.", abort: true })
-    .max(32, { error: "Enter a valid phone number.", abort: true })
-    .refine((value) => /^\+?[\d ().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, "")), "Enter a valid phone number."),
+    .min(1, { error: "phoneRequired", abort: true })
+    .max(32, { error: "phoneInvalid", abort: true })
+    .transform(normalizePhoneDigits)
+    .refine(isValidPhone, "phoneInvalid"),
   stage: z.union([z.literal(""), z.enum(projectStages)]),
-  interest: z.string().refine((value) => !value || interests.some(({ id }) => id === value), "Select a listed service or pack."),
-  description: z.string().trim().max(1500, "Keep the description under 1,500 characters."),
+  interest: z.string().refine((value) => !value || interests.some(({ id }) => id === value), "interestInvalid"),
+  description: z.string().trim().max(1500, "descriptionTooLong"),
   newsletter: z.boolean(),
 });
 

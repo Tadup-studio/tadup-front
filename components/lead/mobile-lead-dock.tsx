@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { Arrow } from "@/components/art";
+import { useSiteLanguage } from "@/components/use-site-language";
+import { siteCopy } from "@/lib/site-copy";
 import { LeadLink } from "./lead-provider";
 
 export function MobileLeadDock() {
   const [visible, setVisible] = useState(false);
+  const copy = siteCopy[useSiteLanguage()].hero;
 
   useEffect(() => {
     const hero = document.querySelector(".hero-actions");
@@ -51,7 +54,7 @@ export function MobileLeadDock() {
 
   return (
     <div className="mobile-lead-dock" data-visible={visible}>
-      <LeadLink className="button button-yellow mobile-lead-link">Get a free diagnostic<Arrow /></LeadLink>
+      <LeadLink className="button button-yellow mobile-lead-link">{copy.diagnostic}<Arrow /></LeadLink>
     </div>
   );
 }

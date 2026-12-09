@@ -3,10 +3,13 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Art } from "@/components/art";
+import { useSiteLanguage } from "@/components/use-site-language";
+import { siteCopy } from "@/lib/site-copy";
 
-const rotationDelay = 400;
+const rotationDelay = 2500;
 
 export function PackCarousel({ children, labels }: { children: ReactNode; labels: readonly string[] }) {
+  const copy = siteCopy[useSiteLanguage()].packs;
   const track = useRef<HTMLUListElement>(null);
   const cardStep = useRef(0);
   const reduceMotion = useReducedMotion();
@@ -120,13 +123,13 @@ export function PackCarousel({ children, labels }: { children: ReactNode; labels
 
   return (
     <div className="pack-carousel">
-      <ul className="pack-track" ref={track} id="pack-track" aria-label="TadUp packs">
+      <ul className="pack-track" ref={track} id="pack-track" dir="ltr" aria-label={copy.track}>
         {children}
       </ul>
-      <div className="carousel-controls container">
-        <div className="carousel-pages" role="group" aria-label="Choose a pack to view">
+      <div className="carousel-controls container" dir="ltr">
+        <div className="carousel-pages" role="group" aria-label={copy.pagination}>
           {labels.map((label, index) => (
-            <button key={label} type="button" className="carousel-page" aria-label={`Show ${label}`} aria-current={position.active === index ? "true" : undefined} aria-controls="pack-track" onClick={() => goTo(index)}>
+            <button key={index} type="button" className="carousel-page" aria-label={`${copy.show} ${label}`} aria-current={position.active === index ? "true" : undefined} aria-controls="pack-track" onClick={() => goTo(index)}>
               <span aria-hidden="true" />
             </button>
           ))}
@@ -135,7 +138,7 @@ export function PackCarousel({ children, labels }: { children: ReactNode; labels
           {([-1, 1] as const).map((direction) => {
             const previous = direction === -1;
             return (
-              <motion.button key={direction} type="button" className="carousel-button" aria-label={previous ? "Previous pack" : "Next pack"}
+              <motion.button key={direction} type="button" className="carousel-button" aria-label={previous ? copy.previous : copy.next}
                 aria-controls="pack-track" disabled={previous ? position.start : position.end} onClick={() => advance(direction)}
                 transition={{ type: "spring", stiffness: 460, damping: 27, mass: 0.55 }}
                 whileHover={reduceMotion ? undefined : { scale: 1.07, x: direction * 3 }} whileTap={reduceMotion ? undefined : { scale: 0.94 }}>

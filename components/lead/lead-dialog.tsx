@@ -2,7 +2,8 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useRef } from "react";
-import { business } from "@/lib/content";
+import { useSiteLanguage } from "@/components/use-site-language";
+import { leadCopy } from "@/lib/lead-copy";
 import type { LeadInterest } from "@/lib/lead";
 import { LeadForm } from "./lead-form";
 
@@ -13,6 +14,7 @@ export default function LeadDialog({ open, interest, onDismiss, restoreFocus }: 
   restoreFocus: () => void;
 }) {
   const isPartner = interest === "partnership";
+  const copy = leadCopy[useSiteLanguage()];
   const content = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -55,16 +57,16 @@ export default function LeadDialog({ open, interest, onDismiss, restoreFocus }: 
           }}
         >
           <div className="dialog-actions">
-            <Dialog.Close className="dialog-close" aria-label="Close dialog">
+            <Dialog.Close className="dialog-close" aria-label={copy.close}>
               <span aria-hidden="true">×</span>
             </Dialog.Close>
           </div>
           <div className="lead-dialog-header">
             <Dialog.Title id="lead-dialog-title" tabIndex={-1}>
-              {isPartner ? "Become a partner" : "Start with a free diagnostic."}
+              {isPartner ? copy.partnerTitle : copy.dialogTitle}
             </Dialog.Title>
             <Dialog.Description>
-              {isPartner ? "Bring TadUp’s workshops, competitions or support programs to your community." : business.diagnostic}
+              {isPartner ? copy.partnership : copy.diagnostic}
             </Dialog.Description>
           </div>
           <div className="lead-dialog-body"><LeadForm key={interest ?? "diagnostic"} interest={interest} compact /></div>

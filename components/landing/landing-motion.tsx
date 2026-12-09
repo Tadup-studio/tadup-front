@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { useSiteLanguage } from "@/components/use-site-language";
 import { trackHeroPointer, trackServiceGalleries } from "./pointer-motion";
 import { animateAboutCards, animateProblemCards } from "./section-motion";
 
 export function LandingMotion() {
+  const language = useSiteLanguage();
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let disposed = false;
@@ -128,7 +130,7 @@ export function LandingMotion() {
       cleanup?.();
       query.removeEventListener("change", enable);
     };
-  }, []);
+  }, [language]);
 
   return null;
 }
