@@ -1,13 +1,31 @@
-import type { Lead } from "./lead";
+import type { LeadSubmission } from "./lead";
 
 type LeadResult = { status: "sent" } | { status: "demo" };
 
 export interface LeadSubmissionAdapter {
-  submit(lead: Lead, signal: AbortSignal): Promise<LeadResult>;
+  submit(submission: LeadSubmission, signal: AbortSignal): Promise<LeadResult>;
 }
 
 export const leadSubmissionAdapter: LeadSubmissionAdapter = {
-  async submit(_lead, signal) {
+  async submit(submission, signal) {
+    const check = await fetch("/api/leads", { cache: "no-store", signal });
+    if (!check.ok) throw new Error("Lead submission unavailable.");
+    const { mode } = await check.json();
+
+    if (mode === "live") {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(submission),
+        signal,
+      });
+      if (!response.ok || (await response.json()).status !== "sent") {
+        throw new Error("Lead submission failed.");
+      }
+      return { status: "sent" };
+    }
+
+    if (mode !== "demo") throw new Error("Unknown lead submission mode.");
     signal.throwIfAborted();
     await new Promise<void>((resolve, reject) => {
       const timeout = window.setTimeout(() => {

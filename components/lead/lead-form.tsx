@@ -15,7 +15,7 @@ const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 export function LeadForm({ interest, compact = false }: { interest?: LeadInterest; compact?: boolean }) {
-  // The demo only submits once the browser can handle it without a page request.
+  // Wait until the browser can handle validation and submission.
   const hydrated = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const id = useId();
   const pending = useRef<AbortController | null>(null);
@@ -33,7 +33,7 @@ export function LeadForm({ interest, compact = false }: { interest?: LeadInteres
     pending.current = controller;
     setResult(null);
     try {
-      const response = await leadSubmissionAdapter.submit(lead, controller.signal);
+      const response = await leadSubmissionAdapter.submit({ lead, source: compact ? "Popup" : "Contact form" }, controller.signal);
       if (controller.signal.aborted) return;
       setResult(response.status);
       reset();

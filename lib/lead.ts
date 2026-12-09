@@ -37,6 +37,13 @@ export const leadSchema = z.object({
 
 export type Lead = z.output<typeof leadSchema>;
 
+export const leadSubmissionSchema = z.object({
+  lead: leadSchema,
+  source: z.enum(["Contact form", "Popup"]),
+});
+
+export type LeadSubmission = z.output<typeof leadSubmissionSchema>;
+
 export const leadPromptConfig = {
   engagedAfterMs: 12_000,
   scrollProgress: 0.3,
@@ -46,6 +53,10 @@ export const leadPromptConfig = {
 
 export function diagnosticEmail(interest?: LeadInterest) {
   const subject = interest === "partnership" ? "TadUp partnership enquiry" : "Free Idea Discovery diagnostic";
-  const label = interests.find(({ id }) => id === interest)?.label;
+  const label = interest ? leadInterestLabel(interest) : "";
   return `mailto:${business.email}?subject=${encodeURIComponent(label && interest !== "partnership" ? `${subject} · ${label}` : subject)}`;
+}
+
+export function leadInterestLabel(interest: string) {
+  return interests.find(({ id }) => id === interest)?.label ?? "";
 }
